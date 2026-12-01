@@ -1,0 +1,28 @@
+задание: 2.1.1
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: E6611CB6977F8E28
+порт: /dev/ttyACM0
+начало: 2026-12-02T01:58:04
+   0.000 --> enable
+   0.130 <-- enable
+   0.130 <-- dbg read_line:73 got enable
+   0.130 <-- inf handle_command:34 led on
+   2.134 --> disable
+   2.291 <-- disable
+   2.291 <-- dbg read_line:73 got disable
+   2.292 <-- inf handle_command:40 led off
+   4.294 --> info
+   4.391 <-- info
+   4.391 <-- dbg read_line:73 got info
+   4.392 <-- project: 134-led-module
+   4.392 <-- repo: https://github.com/ArinaZ18/es-student.git
+   4.392 <-- board: pico
+   4.392 <-- serial: E6611CB6977F8E28
+   4.393 <-- chip: manufacturer 0x927, part 0x0002, revision 1
+   4.393 <-- pico-sdk: 2.3.0
+   6.396 --> nosuchcommand
+   6.673 <-- nosuchcommand
+   6.673 <-- dbg read_line:73 got nosuchcommand
+   6.674 <-- err handle_command:53 unknown command: nosuchcommand
+итог: отправлено команд 4, принято строк 17
