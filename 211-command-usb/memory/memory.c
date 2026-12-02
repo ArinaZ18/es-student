@@ -53,57 +53,58 @@ void fw_info(void)
         *heap_variable = 1951;
     }
 
-    printf("main: 0x%08lx 0x%04x\n",
-           (unsigned long)main_code_address,
+    data_variable++;
+    bss_variable++;
+
+    printf("object          address     value\n");
+
+    printf("main            0x%08lx  0x%04x\n",
+           (unsigned long)main_address,
            (unsigned)*main_code);
 
-    printf("fw_info: 0x%08lx 0x%04x\n",
-           (unsigned long)fw_info_code_address,
+    printf("fw_info         0x%08lx  0x%04x\n",
+           (unsigned long)fw_info_address,
            (unsigned)*fw_info_code);
 
-    printf("commands: 0x%08lx\n",
+    printf("commands        0x%08lx\n",
            (unsigned long)(uintptr_t)commands);
 
     for (uint i = 0; i < command_count; i++)
     {
-        printf("%s: 0x%08lx\n",
+        printf("- %-14s 0x%08lx\n",
                commands[i].name,
-               (unsigned long)((uintptr_t)commands[i].handler & ~(uintptr_t)1));
+               (unsigned long)(uintptr_t)commands[i].handler);
     }
 
-    printf("DEVICE_PROJECT: 0x%08lx  %s\n",
+    printf("DEVICE_PROJECT  0x%08lx  %s\n",
            (unsigned long)(uintptr_t)DEVICE_PROJECT,
            DEVICE_PROJECT);
 
-    printf("DEVICE_BOARD: 0x%08lx  %s\n",
+    printf("DEVICE_BOARD    0x%08lx  %s\n",
            (unsigned long)(uintptr_t)DEVICE_BOARD,
            DEVICE_BOARD);
 
-    printf("data_variable: 0x%08lx  %u\n",
+    printf("data_variable   0x%08lx  %u\n",
            (unsigned long)(uintptr_t)&data_variable,
            (unsigned)data_variable);
 
-    printf("bss_variable: 0x%08lx  %u\n",
+    printf("bss_variable    0x%08lx  %u\n",
            (unsigned long)(uintptr_t)&bss_variable,
            (unsigned)bss_variable);
 
-    printf("stack_variable: 0x%08lx  %u\n",
+    printf("stack_variable  0x%08lx  %u\n",
            (unsigned long)(uintptr_t)&stack_variable,
            (unsigned)stack_variable);
 
     if (heap_variable != NULL)
     {
-        printf("heap_variable: 0x%08lx  %u\n",
+        printf("heap_variable   0x%08lx  %u\n",
                (unsigned long)(uintptr_t)heap_variable,
                (unsigned)*heap_variable);
     }
 
-    data_variable++;
-    bss_variable++;
-
     free(heap_variable);
 }
-
 
 void mem_info(void)
 {
