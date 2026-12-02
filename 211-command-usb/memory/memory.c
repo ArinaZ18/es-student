@@ -5,7 +5,7 @@
 #include "pico/stdlib.h"
 #include "memory.h"
 #include "command.h"
-#include "device.h"
+#include "device.h" 
 
 
 extern char __flash_binary_start;
@@ -32,23 +32,20 @@ static void row(const char *name, uintptr_t start, uintptr_t end)
            name, (unsigned)start, (unsigned)end, (unsigned)(end - start));
 }
 
+
 void fw_info(void)
 {
-    // считаем вызов: data_variable и bss_variable на единицу 
-    data_variable++;
-    bss_variable++;
-
-    // адреса функций со сброшенным признаком Thumb
-    int main(void);
-
     uintptr_t main_address = (uintptr_t)main;
     uintptr_t fw_info_address = (uintptr_t)fw_info;
 
-    uint16_t *main_code = (uint16_t *)(main_address & ~1u);
-    uint16_t *fw_info_code = (uint16_t *)(fw_info_address & ~1u);
+    uintptr_t main_code_address = main_address & ~(uintptr_t)1;
+    uintptr_t fw_info_code_address = fw_info_address & ~(uintptr_t)1;
 
-    // локальная переменная и блок из кучи
+    uint16_t *main_code = (uint16_t *)main_code_address;
+    uint16_t *fw_info_code = (uint16_t *)fw_info_code_address;
+
     uint32_t stack_variable = 1946;
+
     uint32_t *heap_variable = malloc(sizeof(uint32_t));
 
     if (heap_variable != NULL)
@@ -56,40 +53,54 @@ void fw_info(void)
         *heap_variable = 1951;
     }
 
-    // шапка: объект, адрес, значение
+    printf("main: 0x%08lx 0x%04x\n",
+           (unsigned long)main_code_address,
+           (unsigned)*main_code);
 
+    printf("fw_info: 0x%08lx 0x%04x\n",
+           (unsigned long)fw_info_code_address,
+           (unsigned)*fw_info_code);
 
-    // main, fw_info  — адрес с признаком Thumb и два байта по сброшенному адресуs
+    printf("commands: 0x%08lx\n",
+           (unsigned long)(uintptr_t)commands);
 
-    printf("main:    %p  0x%04x\n", (void *)main_code, *main_code);
-    printf("fw_info: %p  0x%04x\n", (void *)fw_info_code, *fw_info_code);
-
-    // commands       — адрес массива
-
-    printf("commands: %p\n", (void *)commands);
-
-    // обработчики    — имя команды и адрес обработчика, строкой на команду
-    for (uint i = 0; i < command_count; i++){
-        printf("%s: %p\n", commands[i].name, (void *)commands[i].handler);
+    for (uint i = 0; i < command_count; i++)
+    {
+        printf("%s: 0x%08lx\n",
+               commands[i].name,
+               (unsigned long)((uintptr_t)commands[i].handler & ~(uintptr_t)1));
     }
 
-    // константы      — адрес и значение строк паспорта из device.h
-    printf("DEVICE_PROJECT:%p  %s\n", (void *)DEVICE_PROJECT, DEVICE_PROJECT);
+    printf("DEVICE_PROJECT: 0x%08lx  %s\n",
+           (unsigned long)(uintptr_t)DEVICE_PROJECT,
+           DEVICE_PROJECT);
 
-    printf("DEVICE_BOARD: %p  %s\n", (void *)DEVICE_BOARD, DEVICE_BOARD);
-    // data_variable  — адрес и значение, секция .data
-    printf("data_variable:  %p  %u\n", (void *)&data_variable, (unsigned)data_variable);
-    // bss_variable   — адрес и значение, секция .bss
-    printf("bss_variable:   %p  %u\n", (void *)&bss_variable, (unsigned)bss_variable);
-    // stack_variable — адрес и значение
-    printf("stack_variable: %p  %u\n", (void *)&stack_variable, (unsigned)stack_variable);
-    // heap_variable  — адрес и значение
+    printf("DEVICE_BOARD: 0x%08lx  %s\n",
+           (unsigned long)(uintptr_t)DEVICE_BOARD,
+           DEVICE_BOARD);
+
+    printf("data_variable: 0x%08lx  %u\n",
+           (unsigned long)(uintptr_t)&data_variable,
+           (unsigned)data_variable);
+
+    printf("bss_variable: 0x%08lx  %u\n",
+           (unsigned long)(uintptr_t)&bss_variable,
+           (unsigned)bss_variable);
+
+    printf("stack_variable: 0x%08lx  %u\n",
+           (unsigned long)(uintptr_t)&stack_variable,
+           (unsigned)stack_variable);
+
     if (heap_variable != NULL)
     {
-    printf("heap_variable:  %p  %u\n", (void *)heap_variable, (unsigned)*heap_variable);
+        printf("heap_variable: 0x%08lx  %u\n",
+               (unsigned long)(uintptr_t)heap_variable,
+               (unsigned)*heap_variable);
     }
 
-    // возвращаем блок кучи
+    data_variable++;
+    bss_variable++;
+
     free(heap_variable);
 }
 
