@@ -38,8 +38,8 @@ void fw_info(void)
     uintptr_t main_address = (uintptr_t)main;
     uintptr_t fw_info_address = (uintptr_t)fw_info;
 
-    uintptr_t main_code_address = main_address & ~(uintptr_t)1;
-    uintptr_t fw_info_code_address = fw_info_address & ~(uintptr_t)1;
+    uintptr_t main_code_address = main_address & ~1u;
+    uintptr_t fw_info_code_address = fw_info_address & ~1u;
 
     uint16_t *main_code = (uint16_t *)main_code_address;
     uint16_t *fw_info_code = (uint16_t *)fw_info_code_address;
