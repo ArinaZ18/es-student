@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "command.h"
+#include "memory.h"
 // добавляем заголовочный файл функций ввода-вывода
 #include "pico/stdlib.h"
 // добавляем заголовочный файл функций работы с GPIO
@@ -56,12 +57,18 @@ void cmd_ping(void)
     printf("pong\n");
 }
 
+void cmd_mem_info(void)
+{
+    mem_info();
+}
+
 const struct command_t commands[] = {
     { "enable", cmd_enable },
     { "disable", cmd_disable },
     { "info", cmd_info },
     { "version", cmd_version },
     { "ping", cmd_ping },
+    { "mem_info", cmd_mem_info }
 };
 
 void handle_command(const char *command)
