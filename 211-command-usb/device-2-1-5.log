@@ -3,9 +3,14 @@
 устройство: 2e8a:000a
 серийный номер: E6611CB6977F8E28
 порт: /dev/ttyACM0
-начало: 2026-12-03T20:44:12
+начало: 2026-12-03T21:07:59
    0.000 --> dev_info
-   0.173 <-- dev_info
-   0.174 <-- dbg read_line:114 got k��K[1;3Paaaakadev_info
-   0.174 <-- err handle_command:94 unknown command: k��K[1;3Paaaakadev_info
-итог: отправлено команд 1, принято строк 3
+   0.163 <-- dev_info
+   0.163 <-- dbg read_line:114 got dev_info
+   0.164 <-- struct          address     size
+   0.164 <-- device_card     0x20000f98    20
+   0.164 <-- - version       0x20000f98     4      0 0x00010000
+   0.165 <-- - name          0x20000f9c    13      4 es-led-module
+   0.165 <-- - revision      0x20000fa9     1     17 2
+   0.166 <-- fields 18, sizeof 20, padding 2
+итог: отправлено команд 1, принято строк 8
