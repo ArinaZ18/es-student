@@ -1,0 +1,11 @@
+задание: 2.1.5
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: E6611CB6977F8E28
+порт: /dev/ttyACM0
+начало: 2026-12-03T20:44:12
+   0.000 --> dev_info
+   0.173 <-- dev_info
+   0.174 <-- dbg read_line:114 got k��K[1;3Paaaakadev_info
+   0.174 <-- err handle_command:94 unknown command: k��K[1;3Paaaakadev_info
+итог: отправлено команд 1, принято строк 3

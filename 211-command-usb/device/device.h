@@ -1,6 +1,7 @@
 // device.h
 
 #pragma once
+#include <stdint.h>
 
 // константы: имя устройства, версия прошивки, проект, ссылка на репозиторий
 #define DEVICE_NAME "es-led-module"
@@ -14,3 +15,9 @@
 #endif
 
 void device_info(void);
+
+struct info_t;
+
+extern struct info_t device_card;
+
+void dev_info(void);
