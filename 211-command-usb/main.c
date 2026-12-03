@@ -72,6 +72,7 @@ const struct command_t commands[] = {
     { "mem_info", cmd_mem_info },
     { "fw_info", fw_info },
     { "dev_info", dev_info },
+    { "boot_info", boot_info },
 };
 
 const uint command_count = sizeof(commands) / sizeof(commands[0]);

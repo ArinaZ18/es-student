@@ -6,6 +6,8 @@
 #include "memory.h"
 #include "command.h"
 #include "device.h" 
+#include "led.h"
+
 
 
 extern char __flash_binary_start;
@@ -202,3 +204,36 @@ void mem_info(void)
            (unsigned)stack_size);
 }
 
+
+void boot_info(void)
+{
+    const uint32_t *vectors = (const uint32_t *)0x10000100;
+
+    uint32_t stack_top = vectors[0];
+    uint32_t reset_handler = vectors[1];
+
+    printf("vector table   0x%08lx\n",
+           (unsigned long)0x10000100);
+
+    printf("  stack top    0x%08lx\n",
+           (unsigned long)stack_top);
+
+    printf("  reset        0x%08lx\n",
+           (unsigned long)reset_handler);
+
+    printf("  reset (even) 0x%08lx\n",
+           (unsigned long)(reset_handler & ~1u));
+
+    volatile uint32_t *gpio_in =
+        (volatile uint32_t *)0xd0000004;
+
+    uint32_t level = (*gpio_in >> led_pin()) & 1u;
+
+    printf("gpio in        0xd0000004\n");
+
+    printf("  led bit      %u\n", (unsigned)level);
+
+    printf("  gpio_get     %u\n",
+           (unsigned)gpio_get(led_pin()));
+}
+   
