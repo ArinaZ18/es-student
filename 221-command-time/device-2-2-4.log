@@ -3,7 +3,7 @@
 устройство: 2e8a:000a
 серийный номер: E6611CB6977F8E28
 порт: /dev/ttyACM0
-начало: 2026-12-05T19:08:33
+начало: 2026-12-05T19:13:16
    0.000 --> main_time_reset
    0.001 <-- main_time_reset
    0.002 <-- dbg read_line:83 got main_time_reset
@@ -11,26 +11,26 @@
    2.006 --> main_time_exec
    2.006 <-- main_time_exec
    2.007 <-- dbg read_line:83 got main_time_exec
-   2.007 <-- iteration avg 2.53 us, max 554 us
-   3.009 --> calc_pi
+   2.007 <-- iteration avg 2.53 us, max 539 us
+   3.010 --> calc_pi
    3.010 <-- calc_pi
    3.010 <-- dbg read_line:83 got calc_pi
    7.741 <-- pi: 3.14159165
    7.741 <-- time: 4730 ms
    9.144 --> main_time_exec
-   9.145 <-- main_time_exec
+   9.144 <-- main_time_exec
    9.145 <-- dbg read_line:83 got main_time_exec
-   9.146 <-- iteration avg 5.81 us, max 4731201 us
+   9.145 <-- iteration avg 5.81 us, max 4731183 us
   14.155 --> main_time_exec
   14.155 <-- main_time_exec
   14.156 <-- dbg read_line:83 got main_time_exec
-  14.156 <-- iteration avg 2.68 us, max 4731201 us
+  14.156 <-- iteration avg 2.68 us, max 4731183 us
   15.158 --> main_time_reset
   15.159 <-- main_time_reset
-  15.160 <-- dbg read_line:83 got main_time_reset
+  15.159 <-- dbg read_line:83 got main_time_reset
   15.160 <-- max reset
-  16.162 --> main_time_exec
+  16.161 --> main_time_exec
   16.162 <-- main_time_exec
-  16.163 <-- dbg read_line:83 got main_time_exec
-  16.163 <-- iteration avg 2.62 us, max 275 us
+  16.162 <-- dbg read_line:83 got main_time_exec
+  16.163 <-- iteration avg 2.62 us, max 294 us
 итог: отправлено команд 7, принято строк 22
