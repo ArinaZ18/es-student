@@ -101,3 +101,29 @@ void led_task_handle(void)
             break;
     }
 }
+
+void led_task_next_state(void)
+{
+    led_state_t next_state;
+
+    switch (led_task_get_state())
+    {
+        case LED_STATE_OFF:
+            next_state = LED_STATE_ON;
+            break;
+
+        case LED_STATE_ON:
+            next_state = LED_STATE_BLINK;
+            break;
+
+        case LED_STATE_BLINK:
+            next_state = LED_STATE_OFF;
+            break;
+
+        default:
+            next_state = LED_STATE_OFF;
+            break;
+    }
+
+    led_task_set_state(next_state);
+}

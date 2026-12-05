@@ -1,11 +1,14 @@
 #include "api.h"
 #include "led-task.h"
+#include "button-task.h"
 #include "stdio-text-protocol.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include <errno.h>
 #include <stdint.h>
+#include "button-task.h"
+
 
 // Обработчики команд реализованы в main.c
 void cmd_info(const command_t *command);
@@ -13,6 +16,7 @@ void cmd_uptime(const command_t *command);
 void cmd_calc_pi(uint32_t terms);
 void main_time_exec(const command_t *command);
 void main_time_reset(const command_t *command);
+static void api_cmd_button(const command_t *command);
 
 
 // Таблица доступных команд
@@ -46,6 +50,7 @@ static const api_command_t commands[] = {
     {"led_disable", "disable LED", api_cmd_led_disable},
     {"led_period", "set LED period", api_cmd_led_period},
     {"led_blink", "blink LED", api_cmd_led_blink},
+    {"button", "button state and press count", api_cmd_button},
 };
 
 static void api_led_print_state(void)
@@ -227,4 +232,20 @@ static void api_cmd_calc_pi(const command_t *command)
     }
 
     cmd_calc_pi(terms);
+}
+
+static void api_cmd_button(const command_t *command)
+{
+    (void)command;
+
+    if (button_task_is_pressed())
+    {
+        printf("button: pressed, presses %lu\n",
+               (unsigned long)button_task_get_press_count());
+    }
+    else
+    {
+        printf("button: released, presses %lu\n",
+               (unsigned long)button_task_get_press_count());
+    }
 }

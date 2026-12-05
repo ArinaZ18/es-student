@@ -5,6 +5,7 @@
 #include <errno.h>
 
 #include "led-task.h"
+#include "button-task.h"
 #include "stdio-text-protocol.h"
 #include "api.h"
 #include "pico/stdlib.h"
@@ -121,6 +122,7 @@ int main()
     stdio_text_protocol_init();
 
     led_task_init();
+    button_task_init();
     profiling_init();
 
     while (1)
@@ -134,6 +136,7 @@ int main()
         {
             api_handle(command);
         }
+        button_task_handle();
 
         led_task_handle();
         
