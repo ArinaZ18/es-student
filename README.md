@@ -1,2 +1,5 @@
 # es-student
 Задания курса "Встраиваемые системы" от ant-lab
+
+![Check 2.3.1](https://github.com/ArinaZ18/es-student/actions/workflows/check-2-3-1.yml/badge.svg)
+![Check 2.3.2](https://github.com/ArinaZ18/es-student/actions/workflows/check-2-3-2.yml/badge.svg)

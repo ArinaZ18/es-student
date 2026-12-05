@@ -1,4 +1,5 @@
 #include "api.h"
+#include "led-task.h"
 #include "stdio-text-protocol.h"
 #include <stdio.h>
 #include <string.h>
@@ -39,18 +40,103 @@ static const api_command_t commands[] = {
         "calculate pi: calc_pi [terms]",
         api_cmd_calc_pi
     },
-    {
-        "main_time_exec",
-        "superloop iteration: average and maximum",
-        main_time_exec
-    },
-    {
-        "main_time_reset",
-        "reset maximum iteration",
-        main_time_reset
-    },
+    {"main_time_exec", "superloop iteration: average and maximum", main_time_exec},
+    {"main_time_reset","reset maximum iteration", main_time_reset},
+    {"led_enable", "enable LED", api_cmd_led_enable},
+    {"led_disable", "disable LED", api_cmd_led_disable},
+    {"led_period", "set LED period", api_cmd_led_period},
+    {"led_blink", "blink LED", api_cmd_led_blink},
 };
 
+static void api_led_print_state(void)
+{
+    led_state_t state = led_task_get_state();
+
+    if (state == LED_STATE_ON)
+        printf("led: on, period %lu ms\n",
+               (unsigned long)led_task_get_period());
+
+    else if (state == LED_STATE_OFF)
+        printf("led: off, period %lu ms\n",
+               (unsigned long)led_task_get_period());
+
+    else if (state == LED_STATE_BLINK)
+        printf("led: blink, period %lu ms\n",
+               (unsigned long)led_task_get_period());
+}
+
+static void api_cmd_led_enable(const command_t *command)
+{
+    if (command->argc != 0) {
+        printf("error: usage led_enable\n");
+        return;
+    }
+
+    led_task_set_state(LED_STATE_ON);
+    api_led_print_state();
+}
+
+static void api_cmd_led_disable(const command_t *command)
+{
+    if (command->argc != 0) {
+        printf("error: usage led_disable\n");
+        return;
+    }
+
+    led_task_set_state(LED_STATE_OFF);
+    api_led_print_state();
+}
+
+static void api_cmd_led_blink(const command_t *command)
+{
+    if (command->argc != 0) {
+        printf("error: usage led_blink\n");
+        return;
+    }
+
+    led_task_set_state(LED_STATE_BLINK);
+    api_led_print_state();
+}
+
+static void api_cmd_led_period(const command_t *command)
+{
+    if (command->argc != 1) {
+        printf("error: usage led_period <period_ms>\n");
+        return;
+    }
+
+    const char *str = command->argv[0];
+
+    if (str == NULL || *str == '\0') {
+        printf("error: usage led_period <period_ms>\n");
+        return;
+    }
+
+    // Проверяем, что введены только цифры
+    for (const char *p = str; *p != '\0'; p++) {
+        if (*p < '0' || *p > '9') {
+            printf("error: usage led_period <period_ms>\n");
+            return;
+        }
+    }
+
+    char *end;
+    errno = 0;
+    unsigned long period = strtoul(str, &end, 10);
+
+    if (errno == ERANGE || *end != '\0' || period > UINT32_MAX) {
+        printf("error: invalid period_ms\n");
+        return;
+    }
+
+    if (period == 0) {
+        printf("error: period_ms must be greater than 0\n");
+        return;
+    }
+
+    led_task_set_period((uint32_t)period);
+    api_led_print_state();
+}
 
 void api_handle(const command_t *command)
 {

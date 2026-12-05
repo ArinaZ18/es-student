@@ -4,19 +4,16 @@
 #include <stdbool.h>
 #include <errno.h>
 
+#include "led-task.h"
 #include "stdio-text-protocol.h"
 #include "api.h"
 #include "pico/stdlib.h"
-
-#include "led.h"
 #include "device.h"
 #include "profiling/profiling.h"
 
 
 #define DEFAULT_CALC_PI_TERMS 1000000
 
-const uint BLINK_HALF_PERIOD_MS = 500;
-uint64_t last_toggle_us = 0;
 
 volatile double pi_result;
 
@@ -115,17 +112,6 @@ void main_time_reset(const command_t *command)
 }
 
 
-// Внутреннее управление миганием светодиода
-void blink(void)
-{
-    uint64_t now_us = time_us_64();
-
-    if (now_us - last_toggle_us >= BLINK_HALF_PERIOD_MS * 1000)
-    {
-        last_toggle_us = now_us;
-        led_toggle();
-    }
-}
 
 
 int main()
@@ -134,7 +120,7 @@ int main()
 
     stdio_text_protocol_init();
 
-    led_init();
+    led_task_init();
     profiling_init();
 
     while (1)
@@ -149,6 +135,6 @@ int main()
         }
 
         profiling_iteration();
-        blink();
+        led_task_handle();
     }
 }
