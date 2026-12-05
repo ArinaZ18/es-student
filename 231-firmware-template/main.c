@@ -125,7 +125,7 @@ int main()
 
     while (1)
     {
-        led_task_handle();
+
         // Получаем команду из текстового протокола
         const command_t *command = stdio_text_protocol_handle();
 
@@ -135,6 +135,8 @@ int main()
             api_handle(command);
         }
 
+        led_task_handle();
+        
         profiling_iteration();
     }
 }
