@@ -3,13 +3,14 @@
 устройство: 2e8a:000a
 серийный номер: E6611CB6977F8E28
 порт: /dev/ttyACM0
-начало: 2026-12-05T17:10:19
+начало: 2026-12-05T17:24:58
    0.000 --> calc_pi
    0.001 <-- calc_pi
-   0.001 <-- dbg read_line:82 got calc_pi
-   0.002 <-- err handle_command:62 unknown command: calc_pi
-   1.005 --> uptime
-   1.005 <-- uptime
-   1.005 <-- dbg read_line:82 got uptime
-   1.006 <-- uptime: 445555 ms
-итог: отправлено команд 2, принято строк 6
+   0.001 <-- dbg read_line:82 got calc_pi
+   1.003 --> uptime
+   4.732 <-- pi: 3.14159165
+   4.732 <-- time: 4730 ms
+   4.732 <-- uptime
+   4.733 <-- dbg read_line:82 got uptime
+   4.733 <-- uptime: 1327792 ms
+итог: отправлено команд 2, принято строк 7
