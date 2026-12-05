@@ -60,7 +60,7 @@ void cmd_info(const command_t *command)
 // Время с момента запуска
 void cmd_uptime(const command_t *command)
 {
-    uint64_t uptime_ms = time_us_64() / 1000;
+    uint32_t uptime_ms = to_ms_since_boot(get_absolute_time());
 
     printf("uptime: %llu ms\n", (unsigned long long)uptime_ms);
 }
@@ -85,11 +85,11 @@ double calc_pi(uint32_t terms)
 // Команда расчёта PI
 void cmd_calc_pi(uint32_t terms)
 {
-    uint64_t start_us = time_us_64();
+    absolute_time_t start = get_absolute_time();
 
     pi_result = calc_pi(terms);
 
-    uint64_t spent_us = time_us_64() - start_us;
+    int64_t spent_us = absolute_time_diff_us(start, get_absolute_time());
 
     printf("pi: %.9f\n", pi_result);
     printf("time: %llu ms\n", (unsigned long long)(spent_us / 1000));
