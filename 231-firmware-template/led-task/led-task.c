@@ -2,21 +2,21 @@
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 
-#define LED_PERIOD_MS 1000
+
 static uint32_t led_period_ms = 1000;
-#define LED_HALF_PERIOD_US (LED_PERIOD_MS * 1000 / 2)
 const uint LED_PIN = 25;
 
 static led_state_t led_state;
 static uint64_t last_toggle_us = 0;
 static bool led_is_on = false;
 
-void led_task_set_period(uint32_t period_ms)
+bool led_task_set_period_ms(uint32_t period_ms)
 {
     if (period_ms == 0)
-        return;
+        return false;
 
     led_period_ms = period_ms;
+    return true;
 }
 
 uint32_t led_task_get_period_ms(void)

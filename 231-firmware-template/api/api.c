@@ -134,7 +134,7 @@ static void api_cmd_led_period(const command_t *command)
         return;
     }
 
-    led_task_set_period((uint32_t)period);
+    led_task_set_period_ms((uint32_t)period);
     api_led_print_state();
 }
 
