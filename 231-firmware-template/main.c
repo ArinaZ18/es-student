@@ -121,6 +121,7 @@ int main()
     stdio_text_protocol_init();
 
     led_task_init();
+    led_task_handle();
     profiling_init();
 
     while (1)
@@ -135,6 +136,5 @@ int main()
         }
 
         profiling_iteration();
-        led_task_handle();
     }
 }

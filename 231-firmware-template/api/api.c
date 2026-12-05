@@ -54,15 +54,15 @@ static void api_led_print_state(void)
 
     if (state == LED_STATE_ON)
         printf("led: on, period %lu ms\n",
-               (unsigned long)led_task_get_period());
+               (unsigned long)led_task_get_period_ms());
 
     else if (state == LED_STATE_OFF)
         printf("led: off, period %lu ms\n",
-               (unsigned long)led_task_get_period());
+               (unsigned long)led_task_get_period_ms());
 
     else if (state == LED_STATE_BLINK)
         printf("led: blink, period %lu ms\n",
-               (unsigned long)led_task_get_period());
+               (unsigned long)led_task_get_period_ms());
 }
 
 static void api_cmd_led_enable(const command_t *command)

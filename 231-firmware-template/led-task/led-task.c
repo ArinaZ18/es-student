@@ -19,7 +19,7 @@ void led_task_set_period(uint32_t period_ms)
     led_period_ms = period_ms;
 }
 
-uint32_t led_task_get_period(void)
+uint32_t led_task_get_period_ms(void)
 {
     return led_period_ms;
 }
