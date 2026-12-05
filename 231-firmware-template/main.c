@@ -121,11 +121,11 @@ int main()
     stdio_text_protocol_init();
 
     led_task_init();
-    led_task_handle();
     profiling_init();
 
     while (1)
     {
+        led_task_handle();
         // Получаем команду из текстового протокола
         const command_t *command = stdio_text_protocol_handle();
 
