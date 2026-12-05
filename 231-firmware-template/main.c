@@ -86,34 +86,8 @@ double calc_pi(uint32_t terms)
 
 
 // Команда расчёта PI
-void cmd_calc_pi(const command_t *command)
+void cmd_calc_pi(uint32_t terms)
 {
-    uint32_t terms = DEFAULT_CALC_PI_TERMS;
-
-    // Допускается не более одного аргумента
-    if (command->argc > 1)
-    {
-        printf("error: usage calc_pi [terms]\n");
-        return;
-    }
-
-    // Если аргумент передан, преобразуем его в число
-    if (command->argc == 1)
-    {
-        if (!parse_u32(command->argv[0], &terms))
-        {
-            printf("error: usage calc_pi [terms]\n");
-            return;
-        }
-    }
-
-    // Количество членов ряда должно быть больше нуля
-    if (terms == 0)
-    {
-        printf("error: terms must be greater than 0\n");
-        return;
-    }
-
     uint64_t start_us = time_us_64();
 
     pi_result = calc_pi(terms);
@@ -123,7 +97,6 @@ void cmd_calc_pi(const command_t *command)
     printf("pi: %.9f\n", pi_result);
     printf("time: %llu ms\n", (unsigned long long)(spent_us / 1000));
 }
-
 
 // Среднее и максимальное время итерации superloop
 void main_time_exec(const command_t *command)
