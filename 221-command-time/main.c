@@ -3,6 +3,7 @@
 #include "command.h"
 #include "memory.h"
 #include "clock.h"
+#include "profiling/profiling.h"
 // добавляем заголовочный файл функций ввода-вывода
 #include "pico/stdlib.h"
 
@@ -144,6 +145,17 @@ void cmd_calc_pi(void)
     printf("time: %llu ms\n", spent_us / 1000);
 }
 
+void main_time_exec(void)
+{
+    printf("iteration avg %.2f us, max %u us\n", profiling_avg_us(), (unsigned)profiling_max_us());
+}
+
+void main_time_reset(void)
+{
+    profiling_reset_max();
+    printf("max reset\n");
+}
+
 const struct command_t commands[] = {
     { "info", cmd_info },
     { "version", cmd_version },
@@ -155,6 +167,8 @@ const struct command_t commands[] = {
     { "clk_info", cmd_clk_info },
     { "uptime", uptime },
     { "calc_pi", cmd_calc_pi },
+    { "main_time_exec", main_time_exec},
+    { "main_time_reset", main_time_reset}
 };
 
 const uint command_count = sizeof(commands) / sizeof(commands[0]);
@@ -165,13 +179,15 @@ int main()
     // инициализируем пин светодиода
     led_init();
 
-
     // объявляем переменные
     bool led = false;
     bool previous = false;
 
+    profiling_init();
+
     while (1)
     {
+        profiling_iteration();
         blink();
         read_line();
     }
