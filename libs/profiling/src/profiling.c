@@ -1,6 +1,7 @@
 #include "profiling/profiling.h"
 
 #include "pico/stdlib.h"
+#include "systime/systime.h"
 
 typedef struct
 {
@@ -29,6 +30,8 @@ void profiling_stopwatch_init(uint32_t id, const char *name)
     stopwatches[id].initialized = true;
 }
 
+#if PROFILING_ENABLED
+
 void profiling_start(uint32_t id)
 {
     if (id >= PROFILING_STOPWATCH_COUNT)
@@ -39,7 +42,7 @@ void profiling_start(uint32_t id)
     if (!sw->initialized || sw->running)
         return;
 
-    sw->start_us = time_us_32();
+    sw->start_us = (uint32_t)systime_us();
     sw->running = true;
 }
 
@@ -53,7 +56,7 @@ void profiling_stop(uint32_t id)
     if (!sw->initialized || !sw->running)
         return;
 
-    uint32_t elapsed_us = time_us_32() - sw->start_us;
+    uint32_t elapsed_us = (uint32_t)systime_us() - sw->start_us;
 
     sw->running = false;
     sw->count++;
@@ -62,6 +65,8 @@ void profiling_stop(uint32_t id)
     if (elapsed_us > sw->max_us)
         sw->max_us = elapsed_us;
 }
+
+#endif
 
 bool profiling_get(uint32_t id, profiling_result_t *result)
 {

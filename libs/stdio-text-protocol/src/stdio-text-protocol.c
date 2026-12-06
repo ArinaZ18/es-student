@@ -1,4 +1,4 @@
-#include "stdio-text-protocol.h"
+#include "stdio_text_protocol/stdio-text-protocol.h"
 
 #include <stdio.h>
 #include "pico/stdlib.h"

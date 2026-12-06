@@ -1,6 +1,6 @@
 #pragma once
 
-#include "stdio-text-protocol.h"
+#include "stdio_text_protocol/stdio-text-protocol.h"
 
 static void api_cmd_led_enable(const command_t *command);
 static void api_cmd_led_disable(const command_t *command);

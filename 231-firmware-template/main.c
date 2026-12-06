@@ -6,15 +6,15 @@
 
 #include "led-task.h"
 #include "button-task.h"
-#include "stdio-text-protocol.h"
+#include "stdio_text_protocol/stdio-text-protocol.h"
 #include "api.h"
 #include "pico/stdlib.h"
-#include "device.h"
+#include "device/device.h"
 #include "profiling/profiling.h"
 #include "pi-task.h"
-#include "device.h"
-#include "log.h"
-
+#include "logging/log.h"
+#include "firmware.h"
+#include "systime/systime.h"
 
 volatile double pi_result;
 
@@ -70,7 +70,7 @@ void cmd_info(const command_t *command)
 // Время с момента запуска
 void cmd_uptime(const command_t *command)
 {
-    uint32_t uptime_ms = to_ms_since_boot(get_absolute_time());
+    uint32_t uptime_ms = (uint32_t)systime_ms();
 
     printf("uptime: %llu ms\n", (unsigned long long)uptime_ms);
 }
@@ -84,7 +84,7 @@ int main(void)
 
     stdio_text_protocol_init();
 
-    LOG_INF("%s %s\n", DEVICE_NAME, FIRMWARE_VERSION);
+    LOG_INF("%s %s\n", FIRMWARE_NAME, FIRMWARE_VERSION);
 
     led_task_init();
     button_task_init();

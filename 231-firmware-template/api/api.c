@@ -1,7 +1,7 @@
 #include "api.h"
 #include "led-task.h"
 #include "button-task.h"
-#include "stdio-text-protocol.h"
+#include "stdio_text_protocol/stdio-text-protocol.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -9,9 +9,9 @@
 #include <stdint.h>
 #include "button-task.h"
 #include "pi-task.h"
-#include "device.h"
 #include "profiling/profiling.h"
-
+#include "firmware.h"
+#include "device/device.h"
 
 // Обработчики команд реализованы в main.c
 void cmd_info(const command_t *command);
@@ -347,8 +347,8 @@ static void api_cmd_info(const command_t *command)
     device_info_t info;
     device_get_info(&info);
 
-    printf("project: %s\n", info.project);
-    printf("repo: %s\n", info.repo);
+    printf("project: %s\n", FIRMWARE_PROJECT);
+    printf("repo: %s\n", FIRMWARE_REPO);
     printf("board: %s\n", info.board);
     printf("serial: %s\n", info.serial_number);
 
@@ -364,6 +364,9 @@ static void api_cmd_profiling(const command_t *command)
 {
     (void)command;
 
+    #if !PROFILING_ENABLED
+    printf("profiling is disabled in this build\n");
+    #else
     for (uint32_t i = 0; i < PROFILING_STOPWATCH_COUNT; i++)
     {
         profiling_result_t result;
@@ -377,8 +380,8 @@ static void api_cmd_profiling(const command_t *command)
                (double)result.mean_us,
                (unsigned long)result.max_us);
     }
+#endif
 }
-
 static void api_cmd_profiling_reset(const command_t *command)
 {
     (void)command;
