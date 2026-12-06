@@ -9,18 +9,20 @@
 #include <stdint.h>
 #include "button-task.h"
 #include "pi-task.h"
+#include "device.h"
+#include "profiling/profiling.h"
 
 
 // Обработчики команд реализованы в main.c
 void cmd_info(const command_t *command);
 void cmd_uptime(const command_t *command);
 void cmd_calc_pi(uint32_t terms);
-void main_time_exec(const command_t *command);
-void main_time_reset(const command_t *command);
 static void api_cmd_button(const command_t *command);
 static void api_cmd_pi_start(const command_t *command);
 static void api_cmd_pi(const command_t *command);
-
+static void api_cmd_info(const command_t *command);
+static void api_cmd_profiling(const command_t *command);
+static void api_cmd_profiling_reset(const command_t *command);
 
 // Таблица доступных команд
 typedef struct
@@ -32,11 +34,7 @@ typedef struct
 
 
 static const api_command_t commands[] = {
-    {
-        "info",
-        "device passport",
-        cmd_info
-    },
+    {"info", "device information", api_cmd_info},
     {
         "uptime",
         "time since reset",
@@ -44,13 +42,13 @@ static const api_command_t commands[] = {
     },
     {"pi_start", "start pi calculation", api_cmd_pi_start},
     {"pi", "show pi calculation state or result", api_cmd_pi},
-    {"main_time_exec", "superloop iteration: average and maximum", main_time_exec},
-    {"main_time_reset","reset maximum iteration", main_time_reset},
     {"led_enable", "enable LED", api_cmd_led_enable},
     {"led_disable", "disable LED", api_cmd_led_disable},
     {"led_period", "set LED period", api_cmd_led_period},
     {"led_blink", "blink LED", api_cmd_led_blink},
     {"button", "button state and press count", api_cmd_button},
+    {"profiling", "show profiling statistics", api_cmd_profiling},
+    {"profiling_reset", "reset profiling statistics", api_cmd_profiling_reset},
 };
 
 static void api_led_print_state(void)
@@ -340,4 +338,50 @@ static void api_cmd_pi(const command_t *command)
             break;
         }
     }
+}
+
+static void api_cmd_info(const command_t *command)
+{
+    (void)command;
+
+    device_info_t info;
+    device_get_info(&info);
+
+    printf("project: %s\n", info.project);
+    printf("repo: %s\n", info.repo);
+    printf("board: %s\n", info.board);
+    printf("serial: %s\n", info.serial_number);
+
+    printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\n",
+           (unsigned)info.manufacturer,
+           (unsigned)info.part,
+           (unsigned)info.revision);
+
+    printf("pico-sdk: %s\n", info.sdk_version);
+}
+
+static void api_cmd_profiling(const command_t *command)
+{
+    (void)command;
+
+    for (uint32_t i = 0; i < PROFILING_STOPWATCH_COUNT; i++)
+    {
+        profiling_result_t result;
+
+        if (!profiling_get(i, &result))
+            continue;
+
+        printf("%-10s count %-10lu mean %.2f us  max %lu us\n",
+               result.name,
+               (unsigned long)result.count,
+               (double)result.mean_us,
+               (unsigned long)result.max_us);
+    }
+}
+
+static void api_cmd_profiling_reset(const command_t *command)
+{
+    (void)command;
+
+    profiling_reset();
 }

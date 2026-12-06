@@ -12,10 +12,20 @@
 #include "device.h"
 #include "profiling/profiling.h"
 #include "pi-task.h"
-
+#include "device.h"
+#include "log.h"
 
 
 volatile double pi_result;
+
+typedef enum
+{
+    PROFILING_LOOP,
+    PROFILING_COMMAND,
+    PROFILING_LED,
+    PROFILING_BUTTON,
+    PROFILING_PI
+} profiling_id_t;
 
 
 // Проверка и преобразование строки в uint32_t
@@ -66,53 +76,49 @@ void cmd_uptime(const command_t *command)
 }
 
 
-// Среднее и максимальное время итерации superloop
-void main_time_exec(const command_t *command)
-{
-    printf("iteration avg %.2f us, max %u us\n",
-           profiling_avg_us(),
-           (unsigned)profiling_max_us());
-}
 
 
-// Сброс максимального времени итерации
-void main_time_reset(const command_t *command)
-{
-    profiling_reset_max();
-    printf("max reset\n");
-}
-
-
-
-
-int main()
+int main(void)
 {
     stdio_init_all();
 
     stdio_text_protocol_init();
 
+    LOG_INF("%s %s\n", DEVICE_NAME, FIRMWARE_VERSION);
+
     led_task_init();
     button_task_init();
-    profiling_init();
     pi_task_init();
+
+    profiling_stopwatch_init(PROFILING_LOOP, "loop");
+    profiling_stopwatch_init(PROFILING_COMMAND, "command");
+    profiling_stopwatch_init(PROFILING_LED, "led");
+    profiling_stopwatch_init(PROFILING_BUTTON, "button");
+    profiling_stopwatch_init(PROFILING_PI, "pi");
 
     while (1)
     {
+        profiling_start(PROFILING_LOOP);
 
-        // Получаем команду из текстового протокола
+        profiling_start(PROFILING_COMMAND);
         const command_t *command = stdio_text_protocol_handle();
 
-        // Передаём принятую команду API
         if (command != NULL)
-        {
             api_handle(command);
-        }
+        profiling_stop(PROFILING_COMMAND);
+
+        profiling_start(PROFILING_BUTTON);
         button_task_handle();
+        profiling_stop(PROFILING_BUTTON);
 
+        profiling_start(PROFILING_LED);
         led_task_handle();
+        profiling_stop(PROFILING_LED);
 
+        profiling_start(PROFILING_PI);
         pi_task_handle();
-        
-        profiling_iteration();
+        profiling_stop(PROFILING_PI);
+
+        profiling_stop(PROFILING_LOOP);
     }
 }
