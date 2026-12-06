@@ -106,15 +106,3 @@ void led_task_next_state(void)
 
     led_task_set_state(next_state);
 }
-
-void led_task_cycle_period(void)
-{
-    uint32_t period = led_task_get_period_ms();
-
-    if (period == 250)
-        led_task_set_period_ms(500);
-    else if (period == 500)
-        led_task_set_period_ms(1000);
-    else
-        led_task_set_period_ms(250);
-}

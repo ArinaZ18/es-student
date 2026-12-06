@@ -14,7 +14,6 @@
 #include "firmware.h"
 #include "device/device.h"
 #include "systime/systime.h"
-#include "platform/platform.h"
 
 static void api_cmd_led_enable(const command_t *command);
 static void api_cmd_led_disable(const command_t *command);
@@ -132,7 +131,7 @@ static void api_cmd_led_period(const command_t *command)
     unsigned long period = strtoul(str, &end, 10);
 
     if (errno == ERANGE || *end != '\0' || period > UINT32_MAX) {
-        printf("error: usage led_period <period_ms>\n");
+        printf("error: invalid period_ms\n");
         return;
     }
 
@@ -150,14 +149,15 @@ static void api_cmd_button(const command_t *command)
 {
     (void)command;
 
-    for (int i = 0; i < PLATFORM_BUTTON_COUNT; i++)
+    if (button_task_is_pressed())
     {
-        platform_button_t button = (platform_button_t)i;
-
-        printf("button %d: %s, presses %lu\n",
-               i + 1,
-               button_task_is_pressed(button) ? "pressed" : "released",
-               (unsigned long)button_task_get_press_count(button));
+        printf("button: pressed, presses %lu\n",
+               (unsigned long)button_task_get_press_count());
+    }
+    else
+    {
+        printf("button: released, presses %lu\n",
+               (unsigned long)button_task_get_press_count());
     }
 }
 
@@ -260,8 +260,6 @@ static void api_cmd_info(const command_t *command)
     device_info_t info;
     device_get_info(&info);
 
-    printf("name: %s\n", FIRMWARE_NAME);
-    printf("version: %s\n", FIRMWARE_VERSION);
     printf("project: %s\n", FIRMWARE_PROJECT);
     printf("repo: %s\n", FIRMWARE_REPO);
     printf("board: %s\n", info.board);
@@ -297,11 +295,10 @@ static void api_cmd_profiling(const command_t *command)
     }
 #endif
 }
-
 static void api_cmd_profiling_reset(const command_t *command)
 {
     (void)command;
 
     profiling_reset();
-    printf("profiling reset\n");
 }
+
