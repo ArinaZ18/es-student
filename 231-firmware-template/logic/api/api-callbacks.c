@@ -14,6 +14,7 @@
 #include "firmware.h"
 #include "device/device.h"
 #include "systime/systime.h"
+#include "platform/platform.h"
 
 static void api_cmd_led_enable(const command_t *command);
 static void api_cmd_led_disable(const command_t *command);
@@ -149,15 +150,14 @@ static void api_cmd_button(const command_t *command)
 {
     (void)command;
 
-    if (button_task_is_pressed())
+    for (int i = 0; i < PLATFORM_BUTTON_COUNT; i++)
     {
-        printf("button: pressed, presses %lu\n",
-               (unsigned long)button_task_get_press_count());
-    }
-    else
-    {
-        printf("button: released, presses %lu\n",
-               (unsigned long)button_task_get_press_count());
+        platform_button_t button = (platform_button_t)i;
+
+        printf("button %d: %s, presses %lu\n",
+               i + 1,
+               button_task_is_pressed(button) ? "pressed" : "released",
+               (unsigned long)button_task_get_press_count(button));
     }
 }
 

@@ -12,92 +12,89 @@ typedef enum {
     BUTTON_RELEASE_CHECK
 } button_state_t;
 
-static button_state_t button_state = BUTTON_RELEASED;
+static button_state_t button_states[PLATFORM_BUTTON_COUNT];
+static uint64_t state_start_us[PLATFORM_BUTTON_COUNT];
+static uint32_t press_count[PLATFORM_BUTTON_COUNT];
+static button_task_callback_t on_press_callbacks[PLATFORM_BUTTON_COUNT];
 
-static uint64_t state_start_us = 0;
-static uint32_t press_count = 0;
-static button_task_callback_t on_press_callback = NULL;
 
-
-void button_task_init(button_task_callback_t on_press)
+void button_task_init(platform_button_t button, button_task_callback_t on_press)
 {
-    on_press_callback = on_press;
+    on_press_callbacks[button] = on_press;
 
-    button_state = BUTTON_RELEASED;
-    state_start_us = systime_us();
-    press_count = 0;
+    button_states[button] = BUTTON_RELEASED;
+    state_start_us[button] = systime_us();
+    press_count[button] = 0;
 }
 
 
 void button_task_handle(void)
 {
-    // Кнопка нажата — на выводе 0.
-    bool button_level = !platform_button_read();
-
     uint64_t now_us = systime_us();
 
-    switch (button_state)
+    for (int i = 0; i < PLATFORM_BUTTON_COUNT; i++)
     {
-        case BUTTON_RELEASED:
-            if (!button_level)
-            {
-                state_start_us = now_us;
-                button_state = BUTTON_PRESS_CHECK;
-            }
-            break;
+        bool button_level = !platform_button_read((platform_button_t)i);
 
-        case BUTTON_PRESS_CHECK:
-            if (button_level)
-            {
-                // Кнопка отпущена раньше 20 мс — дребезг.
-                button_state = BUTTON_RELEASED;
-            }
-            else if (now_us - state_start_us >= DEBOUNCE_TIME_US)
-            {
-                // Подтвердили нажатие.
-                button_state = BUTTON_PRESSED;
-                press_count++;
-                if (on_press_callback != NULL)
+        switch (button_states[i])
+        {
+            case BUTTON_RELEASED:
+                if (!button_level)
                 {
-                    on_press_callback();
+                    state_start_us[i] = now_us;
+                    button_states[i] = BUTTON_PRESS_CHECK;
                 }
-            }
-            break;
+                break;
 
-        case BUTTON_PRESSED:
-            if (button_level)
-            {
-                state_start_us = now_us;
-                button_state = BUTTON_RELEASE_CHECK;
-            }
-            break;
+            case BUTTON_PRESS_CHECK:
+                if (button_level)
+                {
+                    button_states[i] = BUTTON_RELEASED;
+                }
+                else if (now_us - state_start_us[i] >= DEBOUNCE_TIME_US)
+                {
+                    button_states[i] = BUTTON_PRESSED;
+                    press_count[i]++;
+                    if (on_press_callbacks[i] != NULL)
+                    {
+                        on_press_callbacks[i]();
+                    }
+                }
+                break;
 
-        case BUTTON_RELEASE_CHECK:
-            if (!button_level)
-            {
-                // Кнопка снова нажата — отпускание было дребезгом.
-                button_state = BUTTON_PRESSED;
-            }
-            else if (now_us - state_start_us >= DEBOUNCE_TIME_US)
-            {
-                // Подтвердили отпускание.
-                button_state = BUTTON_RELEASED;
-            }
-            break;
+            case BUTTON_PRESSED:
+                if (button_level)
+                {
+                    state_start_us[i] = now_us;
+                    button_states[i] = BUTTON_RELEASE_CHECK;
+                }
+                break;
+
+            case BUTTON_RELEASE_CHECK:
+                if (!button_level)
+                {
+                    button_states[i] = BUTTON_PRESSED;
+                }
+                else if (now_us - state_start_us[i] >= DEBOUNCE_TIME_US)
+                {
+                    button_states[i] = BUTTON_RELEASED;
+                }
+                break;
+        }
     }
 }
 
 
-bool button_task_is_pressed(void)
+bool button_task_is_pressed(platform_button_t button)
 {
-    return button_state == BUTTON_PRESSED ||
-           button_state == BUTTON_RELEASE_CHECK;
+    return button_states[button] == BUTTON_PRESSED ||
+           button_states[button] == BUTTON_RELEASE_CHECK;
 }
 
 
-uint32_t button_task_get_press_count(void)
+uint32_t button_task_get_press_count(platform_button_t button)
 {
-    return press_count;
+    return press_count[button];
 }
 
 

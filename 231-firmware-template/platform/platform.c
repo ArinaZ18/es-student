@@ -4,7 +4,10 @@
 #include "hardware/gpio.h"
 
 #define LED_PIN 25
-#define BUTTON_PIN 20
+static const uint BUTTON_PINS[PLATFORM_BUTTON_COUNT] = {
+    20, // первая кнопка
+    14  // вторая кнопка
+};
 
 void platform_init(void)
 {
@@ -14,17 +17,18 @@ void platform_init(void)
     gpio_set_dir(LED_PIN, GPIO_OUT);
     gpio_put(LED_PIN, false);
 
-    gpio_init(BUTTON_PIN);
-    gpio_set_dir(BUTTON_PIN, GPIO_IN);
-    gpio_pull_up(BUTTON_PIN);
+    for (int i = 0; i < PLATFORM_BUTTON_COUNT; i++) {
+        gpio_init(BUTTON_PINS[i]);
+        gpio_set_dir(BUTTON_PINS[i], GPIO_IN);
+        gpio_pull_up(BUTTON_PINS[i]);
+    }
 }
-
 void platform_led_set(bool on)
 {
     gpio_put(LED_PIN, on);
 }
 
-bool platform_button_read(void)
+bool platform_button_read(platform_button_t button)
 {
-    return !gpio_get(BUTTON_PIN);
+    return !gpio_get(BUTTON_PINS[button]);
 }
