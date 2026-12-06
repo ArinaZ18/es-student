@@ -1,6 +1,6 @@
-#include "pi-task.h"
-#include "pico/stdlib.h"
+#include "pi-task/pi-task.h"
 #include "systime/systime.h"
+
 
 // 585 тактов на один член ряда при 125 МГц — около 4,68 мкс.
 // 100 членов занимают около 468 мкс, то есть меньше допустимых 0,5 мс.

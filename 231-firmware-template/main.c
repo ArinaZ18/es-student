@@ -4,17 +4,15 @@
 #include <stdbool.h>
 #include <errno.h>
 
-#include "led-task.h"
-#include "button-task.h"
+#include "led-task/led-task.h"
+#include "button-task/button-task.h"
 #include "stdio-text-protocol/stdio-text-protocol.h"
-#include "api.h"
-#include "pico/stdlib.h"
-#include "device/device.h"
+#include "api/api.h"
 #include "profiling/profiling.h"
-#include "pi-task.h"
+#include "pi-task/pi-task.h"
 #include "logging/log.h"
 #include "firmware.h"
-#include "systime/systime.h"
+#include "platform/platform.h"
 
 volatile double pi_result;
 
@@ -60,34 +58,16 @@ bool parse_u32(const char *str, uint32_t *value)
 }
 
 
-// Информация об устройстве
-void cmd_info(const command_t *command)
-{
-    device_info();
-}
-
-
-// Время с момента запуска
-void cmd_uptime(const command_t *command)
-{
-    uint32_t uptime_ms = (uint32_t)systime_ms();
-
-    printf("uptime: %llu ms\n", (unsigned long long)uptime_ms);
-}
-
-
-
-
 int main(void)
 {
-    stdio_init_all();
+    platform_init();
 
     stdio_text_protocol_init();
 
     LOG_INF("%s %s\n", FIRMWARE_NAME, FIRMWARE_VERSION);
 
     led_task_init();
-    button_task_init();
+    button_task_init(led_task_next_state);
     pi_task_init();
 
     profiling_stopwatch_init(PROFILING_LOOP, "loop");

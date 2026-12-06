@@ -14,3 +14,5 @@ bool pi_task_start(uint32_t terms);
 void pi_task_handle(void);
 pi_state_t pi_task_get_state(void);
 bool pi_task_get_result(double *result, uint64_t *time_us);
+
+bool pi_task_get_result(double *result, uint64_t *time_us);
