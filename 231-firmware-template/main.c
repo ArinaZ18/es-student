@@ -11,9 +11,8 @@
 #include "pico/stdlib.h"
 #include "device.h"
 #include "profiling/profiling.h"
+#include "pi-task.h"
 
-
-#define DEFAULT_CALC_PI_TERMS 1000000
 
 
 volatile double pi_result;
@@ -67,35 +66,6 @@ void cmd_uptime(const command_t *command)
 }
 
 
-// Расчёт числа PI методом ряда Лейбница
-double calc_pi(uint32_t terms)
-{
-    double sum = 0.0;
-    double sign = 1.0;
-
-    for (uint32_t k = 0; k < terms; k++)
-    {
-        sum += sign / (2.0 * k + 1.0);
-        sign = -sign;
-    }
-
-    return 4.0 * sum;
-}
-
-
-// Команда расчёта PI
-void cmd_calc_pi(uint32_t terms)
-{
-    absolute_time_t start = get_absolute_time();
-
-    pi_result = calc_pi(terms);
-
-    int64_t spent_us = absolute_time_diff_us(start, get_absolute_time());
-
-    printf("pi: %.9f\n", pi_result);
-    printf("time: %llu ms\n", (unsigned long long)(spent_us / 1000));
-}
-
 // Среднее и максимальное время итерации superloop
 void main_time_exec(const command_t *command)
 {
@@ -124,6 +94,7 @@ int main()
     led_task_init();
     button_task_init();
     profiling_init();
+    pi_task_init();
 
     while (1)
     {
@@ -139,6 +110,8 @@ int main()
         button_task_handle();
 
         led_task_handle();
+
+        pi_task_handle();
         
         profiling_iteration();
     }

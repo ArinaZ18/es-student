@@ -8,6 +8,7 @@
 #include <errno.h>
 #include <stdint.h>
 #include "button-task.h"
+#include "pi-task.h"
 
 
 // Обработчики команд реализованы в main.c
@@ -17,6 +18,8 @@ void cmd_calc_pi(uint32_t terms);
 void main_time_exec(const command_t *command);
 void main_time_reset(const command_t *command);
 static void api_cmd_button(const command_t *command);
+static void api_cmd_pi_start(const command_t *command);
+static void api_cmd_pi(const command_t *command);
 
 
 // Таблица доступных команд
@@ -39,11 +42,8 @@ static const api_command_t commands[] = {
         "time since reset",
         cmd_uptime
     },
-    {
-        "calc_pi",
-        "calculate pi: calc_pi [terms]",
-        api_cmd_calc_pi
-    },
+    {"pi_start", "start pi calculation", api_cmd_pi_start},
+    {"pi", "show pi calculation state or result", api_cmd_pi},
     {"main_time_exec", "superloop iteration: average and maximum", main_time_exec},
     {"main_time_reset","reset maximum iteration", main_time_reset},
     {"led_enable", "enable LED", api_cmd_led_enable},
@@ -247,5 +247,97 @@ static void api_cmd_button(const command_t *command)
     {
         printf("button: released, presses %lu\n",
                (unsigned long)button_task_get_press_count());
+    }
+}
+
+static bool api_parse_u32(const char *str, uint32_t *value)
+{
+    if (str == NULL || *str == '\0')
+        return false;
+
+    uint32_t result = 0;
+
+    for (const char *p = str; *p != '\0'; p++)
+    {
+        if (*p < '0' || *p > '9')
+            return false;
+
+        uint32_t digit = (uint32_t)(*p - '0');
+
+        if (result > (UINT32_MAX - digit) / 10)
+            return false;
+
+        result = result * 10 + digit;
+    }
+
+    *value = result;
+    return true;
+}
+
+#define PI_DEFAULT_TERMS 1000000
+
+static void api_cmd_pi_start(const command_t *command)
+{
+    uint32_t terms = PI_DEFAULT_TERMS;
+
+    if (command->argc > 1)
+    {
+        printf("error: usage pi_start [<terms>]\n");
+        return;
+    }
+
+    if (command->argc == 1)
+    {
+        if (!api_parse_u32(command->argv[0], &terms))
+        {
+            printf("error: usage pi_start [<terms>]\n");
+            return;
+        }
+
+        if (terms == 0)
+        {
+            printf("error: terms must be greater than 0\n");
+            return;
+        }
+    }
+
+    if (!pi_task_start(terms))
+    {
+        printf("error: pi is busy\n");
+        return;
+    }
+
+    printf("pi: started, %lu terms\n", (unsigned long)terms);
+}
+
+static void api_cmd_pi(const command_t *command)
+{
+    (void)command;
+
+    pi_state_t state = pi_task_get_state();
+
+    switch (state)
+    {
+        case PI_STATE_NOT_STARTED:
+            printf("pi: not started\n");
+            break;
+
+        case PI_STATE_RUNNING:
+            printf("pi: running\n");
+            break;
+
+        case PI_STATE_DONE:
+        {
+            double result;
+            uint64_t time_us;
+
+            if (pi_task_get_result(&result, &time_us))
+            {
+                printf("pi: %.9f in %llu ms\n",
+                       result,
+                       (unsigned long long)(time_us / 1000));
+            }
+            break;
+        }
     }
 }
