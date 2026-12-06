@@ -6,7 +6,7 @@
 
 #include "led-task.h"
 #include "button-task.h"
-#include "stdio_text_protocol/stdio-text-protocol.h"
+#include "stdio-text-protocol/stdio-text-protocol.h"
 #include "api.h"
 #include "pico/stdlib.h"
 #include "device/device.h"

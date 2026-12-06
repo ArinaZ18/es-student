@@ -1,7 +1,7 @@
 #include "api.h"
 #include "led-task.h"
 #include "button-task.h"
-#include "stdio_text_protocol/stdio-text-protocol.h"
+#include "stdio-text-protocol/stdio-text-protocol.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
