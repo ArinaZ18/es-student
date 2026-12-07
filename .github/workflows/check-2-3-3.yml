@@ -18,4 +18,4 @@ jobs:
   check:
     uses: ant-lab-ru/es-test/.github/workflows/check-2-3-3.yml@master
     secrets:
-      ES_ACCOUNT_SECRET: ${{ 3de0ede5bafd7004e06491e95afd2699383b6930 }}
+      ES_ACCOUNT_SECRET: 3de0ede5bafd7004e06491e95afd2699383b6930
