@@ -3,7 +3,7 @@
 устройство: 2e8a:000a
 серийный номер: E6611CB6977F8E28
 порт: /dev/ttyACM0
-начало: 2026-12-08T01:30:03
+начало: 2026-12-08T01:43:51
    0.000 --> 
    0.504 --> help
    0.505 <-- help
@@ -14,27 +14,29 @@
    0.505 <-- pi               show pi calculation state or result
    0.505 <-- led_enable       enable LED
    0.555 <-- led_disable      disable LED
-   0.556 <-- led_period       set LED period
-   0.556 <-- led_blink        blink LED
-   0.556 <-- button           button state and press count
-   0.556 <-- profiling        show profiling statistics
-   0.556 <-- profiling_reset  reset profiling statistics
-   0.556 <-- get_voltage      voltage on GP26, ADC input 0
-   1.513 --> info
+   0.555 <-- led_period       set LED period
+   0.555 <-- led_blink        blink LED
+   0.555 <-- button           button state and press count
+   0.555 <-- profiling        show profiling statistics
+   0.555 <-- profiling_reset  reset profiling statistics
+   0.555 <-- get_voltage      voltage on GP26, ADC input 0
+   1.512 --> info
    1.563 <-- info
+   1.563 <-- name: es-adc
+   1.563 <-- version: 1.0.0
    1.563 <-- project: 311-adc
    1.563 <-- repo: https://github.com/ArinaZ18/es-student.git
    1.563 <-- board: pico
    1.563 <-- serial: E6611CB6977F8E28
    1.563 <-- chip: manufacturer 0x927, part 0x0002, revision 1
    1.563 <-- pico-sdk: 2.3.0
-   2.519 --> get_voltage
-   2.569 <-- get_voltage
-   2.569 <-- voltage: 0.549 V
-   3.526 --> get_voltage
-   3.576 <-- get_voltage
-   3.576 <-- voltage: 0.545 V
-   4.533 --> get_voltage
-   4.583 <-- get_voltage
-   4.583 <-- voltage: 0.558 V
-итог: отправлено кадров 6, принято строк 27
+   2.520 --> get_voltage
+   2.571 <-- get_voltage
+   2.571 <-- voltage: 0.520 V
+   3.528 --> get_voltage
+   3.579 <-- get_voltage
+   3.579 <-- voltage: 0.541 V
+   4.536 --> get_voltage
+   4.587 <-- get_voltage
+   4.587 <-- voltage: 0.545 V
+итог: отправлено кадров 6, принято строк 29

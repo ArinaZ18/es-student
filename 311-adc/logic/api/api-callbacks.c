@@ -272,6 +272,8 @@ static void api_cmd_info(const command_t *command)
     device_info_t info;
     device_get_info(&info);
 
+    printf("name: %s\n", FIRMWARE_NAME);
+    printf("version: %s\n", FIRMWARE_VERSION);
     printf("project: %s\n", FIRMWARE_PROJECT);
     printf("repo: %s\n", FIRMWARE_REPO);
     printf("board: %s\n", info.board);
