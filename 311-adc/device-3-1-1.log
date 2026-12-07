@@ -3,38 +3,38 @@
 устройство: 2e8a:000a
 серийный номер: E6611CB6977F8E28
 порт: /dev/ttyACM0
-начало: 2026-12-08T00:43:04
+начало: 2026-12-08T01:30:03
    0.000 --> 
-   0.503 --> help
-   0.504 <-- help
-   0.504 <-- help             list of commands
-   0.504 <-- info             device information
-   0.504 <-- uptime           time since reset
-   0.504 <-- pi_start         start pi calculation
-   0.504 <-- pi               show pi calculation state or result
-   0.504 <-- led_enable       enable LED
-   0.554 <-- led_disable      disable LED
-   0.554 <-- led_period       set LED period
-   0.554 <-- led_blink        blink LED
-   0.554 <-- button           button state and press count
-   0.554 <-- profiling        show profiling statistics
-   0.554 <-- profiling_reset  reset profiling statistics
-   0.554 <-- get_voltage      voltage on GP26, ADC input 0
-   1.509 --> info
-   1.559 <-- info
-   1.559 <-- project: 311-adc
-   1.559 <-- repo: https://github.com/ArinaZ18/es-student.git
-   1.559 <-- board: pico
-   1.559 <-- serial: E6611CB6977F8E28
-   1.559 <-- chip: manufacturer 0x927, part 0x0002, revision 1
-   1.559 <-- pico-sdk: 2.3.0
-   2.513 --> get_voltage
-   2.563 <-- get_voltage
-   2.563 <-- voltage: 0.548 V
-   3.516 --> get_voltage
-   3.567 <-- get_voltage
-   3.567 <-- voltage: 0.545 V
-   4.520 --> get_voltage
-   4.571 <-- get_voltage
-   4.571 <-- voltage: 0.549 V
+   0.504 --> help
+   0.505 <-- help
+   0.505 <-- help             list of commands
+   0.505 <-- info             device information
+   0.505 <-- uptime           time since reset
+   0.505 <-- pi_start         start pi calculation
+   0.505 <-- pi               show pi calculation state or result
+   0.505 <-- led_enable       enable LED
+   0.555 <-- led_disable      disable LED
+   0.556 <-- led_period       set LED period
+   0.556 <-- led_blink        blink LED
+   0.556 <-- button           button state and press count
+   0.556 <-- profiling        show profiling statistics
+   0.556 <-- profiling_reset  reset profiling statistics
+   0.556 <-- get_voltage      voltage on GP26, ADC input 0
+   1.513 --> info
+   1.563 <-- info
+   1.563 <-- project: 311-adc
+   1.563 <-- repo: https://github.com/ArinaZ18/es-student.git
+   1.563 <-- board: pico
+   1.563 <-- serial: E6611CB6977F8E28
+   1.563 <-- chip: manufacturer 0x927, part 0x0002, revision 1
+   1.563 <-- pico-sdk: 2.3.0
+   2.519 --> get_voltage
+   2.569 <-- get_voltage
+   2.569 <-- voltage: 0.549 V
+   3.526 --> get_voltage
+   3.576 <-- get_voltage
+   3.576 <-- voltage: 0.545 V
+   4.533 --> get_voltage
+   4.583 <-- get_voltage
+   4.583 <-- voltage: 0.558 V
 итог: отправлено кадров 6, принято строк 27
