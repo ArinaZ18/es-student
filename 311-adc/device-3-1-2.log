@@ -3,12 +3,44 @@
 устройство: 2e8a:000a
 серийный номер: E6611CB6977F8E28
 порт: /dev/ttyACM0
-начало: 2026-12-08T18:13:19
-   0.001 --> 
-   0.503 --> help
-   1.506 --> info
-   2.509 --> get_temp
-   3.512 --> get_temp
-   4.515 --> get_temp
-   5.517 --> get_voltage
-итог: отправлено кадров 7, принято строк 0
+начало: 2026-12-08T18:22:39
+   0.000 --> 
+   0.502 --> help
+   0.503 <-- help
+   0.503 <-- help             list of commands
+   0.503 <-- info             device information
+   0.503 <-- uptime           time since reset
+   0.503 <-- pi_start         start pi calculation
+   0.503 <-- pi               show pi calculation state or result
+   0.503 <-- led_enable       enable LED
+   0.504 <-- led_disable      disable LED
+   0.504 <-- led_period       set LED period
+   0.504 <-- led_blink        blink LED
+   0.504 <-- button           button state and press count
+   0.504 <-- profiling        show profiling statistics
+   0.504 <-- profiling_reset  reset profiling statistics
+   0.504 <-- get_voltage      voltage on GP26, ADC input 0
+   0.554 <-- get_temp         chip temperature, degrees Celsius
+   1.510 --> info
+   1.560 <-- info
+   1.560 <-- name: es-adc
+   1.560 <-- version: 1.0.0
+   1.560 <-- project: 311-adc
+   1.560 <-- repo: https://github.com/ArinaZ18/es-student.git
+   1.560 <-- board: pico
+   1.560 <-- serial: E6611CB6977F8E28
+   1.560 <-- chip: manufacturer 0x927, part 0x0002, revision 1
+   1.560 <-- pico-sdk: 2.3.0
+   2.516 --> get_temp
+   2.566 <-- get_temp
+   2.566 <-- temp: 17.3 C
+   3.522 --> get_temp
+   3.572 <-- get_temp
+   3.572 <-- temp: 19.2 C
+   4.528 --> get_temp
+   4.578 <-- get_temp
+   4.578 <-- temp: 19.2 C
+   5.534 --> get_voltage
+   5.585 <-- get_voltage
+   5.585 <-- voltage: 0.545 V
+итог: отправлено кадров 7, принято строк 32
