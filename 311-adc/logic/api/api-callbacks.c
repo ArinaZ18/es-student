@@ -32,6 +32,8 @@ static void cmd_get_temp(const command_t *command);
 static void cmd_tm_start(const command_t *command);
 static void cmd_tm_stop(const command_t *command);
 static bool api_parse_u32(const char *str, uint32_t *value);
+static void cmd_charge_on(const command_t *command);
+static void cmd_charge_off(const command_t *command);
 
 static void api_cmd_uptime(const command_t *command)
 {
@@ -58,6 +60,8 @@ const api_command_t api_commands[] = {
     {"get_temp", "chip temperature, degrees Celsius", cmd_get_temp},
     {"tm_start", "start telemetry", cmd_tm_start},
     {"tm_stop", "stop telemetry", cmd_tm_stop},
+    {"charge_on", "enable RC charging", cmd_charge_on},
+    {"charge_off", "disable RC charging", cmd_charge_off},
 };
 
 const uint32_t api_command_count =
@@ -124,6 +128,30 @@ static void cmd_tm_stop(const command_t *command)
 
     telemetry_task_stop();
     printf("telemetry: stopped\n");
+}
+
+static void cmd_charge_on(const command_t *command)
+{
+    if (command->argc != 0)
+    {
+        printf("error: usage charge_on\n");
+        return;
+    }
+
+    platform_charge_set(true);
+    printf("charge: on\n");
+}
+
+static void cmd_charge_off(const command_t *command)
+{
+    if (command->argc != 0)
+    {
+        printf("error: usage charge_off\n");
+        return;
+    }
+
+    platform_charge_set(false);
+    printf("charge: off\n");
 }
 
 static void api_led_print_state(void)
