@@ -9,7 +9,7 @@
 #endif
 
 // Количество секундомеров
-#define PROFILING_STOPWATCH_COUNT 5
+#define PROFILING_STOPWATCH_COUNT 6
 
 typedef struct
 {

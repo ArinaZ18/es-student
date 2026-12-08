@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "button-task/button-task.h"
 #include "pi-task/pi-task.h"
+#include "telemetry-task/telemetry-task.h"
 #include "profiling/profiling.h"
 #include "firmware.h"
 #include "device/device.h"
@@ -28,6 +29,9 @@ static void api_cmd_profiling(const command_t *command);
 static void api_cmd_profiling_reset(const command_t *command);
 static void cmd_get_voltage(const command_t *command);
 static void cmd_get_temp(const command_t *command);
+static void cmd_tm_start(const command_t *command);
+static void cmd_tm_stop(const command_t *command);
+static bool api_parse_u32(const char *str, uint32_t *value);
 
 static void api_cmd_uptime(const command_t *command)
 {
@@ -52,6 +56,8 @@ const api_command_t api_commands[] = {
     {"profiling_reset", "reset profiling statistics", api_cmd_profiling_reset},
     {"get_voltage", "voltage on GP26, ADC input 0", cmd_get_voltage},
     {"get_temp", "chip temperature, degrees Celsius", cmd_get_temp},
+    {"tm_start", "start telemetry", cmd_tm_start},
+    {"tm_stop", "stop telemetry", cmd_tm_stop},
 };
 
 const uint32_t api_command_count =
@@ -71,6 +77,53 @@ static void cmd_get_temp(const command_t *command)
 
     float temperature = platform_temp_read();
     printf("temp: %.1f C\n", temperature);
+}
+
+void api_print_telemetry(const telemetry_record_t *record)
+{
+    printf("tm: %llu %.3f %.1f\n",
+           (unsigned long long)record->time_us,
+           record->voltage_v,
+           record->temp_c);
+}
+
+#define TELEMETRY_DEFAULT_PERIOD_MS 100
+
+static void cmd_tm_start(const command_t *command)
+{
+    uint32_t period_ms = TELEMETRY_DEFAULT_PERIOD_MS;
+
+    if (command->argc > 1)
+    {
+        printf("error: usage tm_start [<period_ms>]\n");
+        return;
+    }
+
+    if (command->argc == 1)
+    {
+        if (!api_parse_u32(command->argv[0], &period_ms))
+        {
+            printf("error: usage tm_start [<period_ms>]\n");
+            return;
+        }
+    }
+
+    if (!telemetry_task_start(period_ms))
+    {
+        printf("error: period_ms must be at least 10\n");
+        return;
+    }
+
+    printf("telemetry: started, period %lu ms\n",
+           (unsigned long)period_ms);
+}
+
+static void cmd_tm_stop(const command_t *command)
+{
+    (void)command;
+
+    telemetry_task_stop();
+    printf("telemetry: stopped\n");
 }
 
 static void api_led_print_state(void)
@@ -137,7 +190,6 @@ static void api_cmd_led_period(const command_t *command)
         return;
     }
 
-    // Проверяем, что введены только цифры
     for (const char *p = str; *p != '\0'; p++) {
         if (*p < '0' || *p > '9') {
             printf("error: usage led_period <period_ms>\n");

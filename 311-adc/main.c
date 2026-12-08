@@ -13,6 +13,7 @@
 #include "logging/log.h"
 #include "firmware.h"
 #include "platform/platform.h"
+#include "telemetry-task/telemetry-task.h"
 
 volatile double pi_result;
 
@@ -22,7 +23,8 @@ typedef enum
     PROFILING_COMMAND,
     PROFILING_LED,
     PROFILING_BUTTON,
-    PROFILING_PI
+    PROFILING_PI,
+    PROFILING_TELEMETRY
 } profiling_id_t;
 
 
@@ -69,12 +71,14 @@ int main(void)
     led_task_init();
     button_task_init(led_task_next_state);
     pi_task_init();
+    telemetry_task_init(api_print_telemetry);
 
     profiling_stopwatch_init(PROFILING_LOOP, "loop");
     profiling_stopwatch_init(PROFILING_COMMAND, "command");
     profiling_stopwatch_init(PROFILING_LED, "led");
     profiling_stopwatch_init(PROFILING_BUTTON, "button");
     profiling_stopwatch_init(PROFILING_PI, "pi");
+    profiling_stopwatch_init(PROFILING_TELEMETRY, "telemetry");
 
     while (1)
     {
@@ -98,6 +102,11 @@ int main(void)
         profiling_start(PROFILING_PI);
         pi_task_handle();
         profiling_stop(PROFILING_PI);
+
+
+        profiling_start(PROFILING_TELEMETRY);
+        telemetry_task_handle();
+        profiling_stop(PROFILING_TELEMETRY);
 
         profiling_stop(PROFILING_LOOP);
     }

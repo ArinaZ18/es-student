@@ -12,3 +12,4 @@
 ![Check 2.3.9](https://github.com/ArinaZ18/es-student/actions/workflows/check-2-3-9.yml/badge.svg)
 ![Check 3.1.1](https://github.com/ArinaZ18/es-student/actions/workflows/check-3-1-1.yml/badge.svg)
 ![Check 3.1.2](https://github.com/ArinaZ18/es-student/actions/workflows/check-3-1-2.yml/badge.svg)
+![Check 3.1.3](https://github.com/ArinaZ18/es-student/actions/workflows/check-3-1-3.yml/badge.svg)
