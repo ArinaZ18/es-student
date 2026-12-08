@@ -26,7 +26,6 @@ static void api_cmd_pi(const command_t *command);
 static void api_cmd_info(const command_t *command);
 static void api_cmd_profiling(const command_t *command);
 static void api_cmd_profiling_reset(const command_t *command);
-static void cmd_get_voltage(const command_t *command);
 
 static void api_cmd_uptime(const command_t *command)
 {
@@ -50,21 +49,16 @@ const api_command_t api_commands[] = {
     {"button", "button state and press count", api_cmd_button},
     {"profiling", "show profiling statistics", api_cmd_profiling},
     {"profiling_reset", "reset profiling statistics", api_cmd_profiling_reset},
-    { "get_voltage", "voltage on GP26, ADC input 0", cmd_get_voltage },
+    {"get_voltage", "voltage on GP26, ADC input 0", cmd_get_voltage },
 };
 
 const uint32_t api_command_count =
     sizeof(api_commands) / sizeof(api_commands[0]);
 
-
 static void cmd_get_voltage(const command_t *command)
 {
-    (void)command;
 
-    float voltage = platform_voltage_read();
-    printf("voltage: %.3f V\n", voltage);
 }
-
 
 static void api_led_print_state(void)
 {
@@ -272,8 +266,6 @@ static void api_cmd_info(const command_t *command)
     device_info_t info;
     device_get_info(&info);
 
-    printf("name: %s\n", FIRMWARE_NAME);
-    printf("version: %s\n", FIRMWARE_VERSION);
     printf("project: %s\n", FIRMWARE_PROJECT);
     printf("repo: %s\n", FIRMWARE_REPO);
     printf("board: %s\n", info.board);
